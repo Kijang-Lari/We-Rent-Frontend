@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./werent.css";
 import { QueryProvider } from "@/lib/query-provider";
 export const metadata: Metadata = {
   title: "WeRent — Rent better, wear happier",

@@ -1,0 +1,235 @@
+/* eslint-disable @next/next/no-img-element -- Figma raster and SVG assets retain their source geometry. */
+"use client";
+
+import { useRef, useState } from "react";
+import Link from "next/link";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { useReviewSummary } from "../hooks/use-review-summary";
+import type { Review } from "../data/reviews";
+
+export function PageHeader({ title, href }: { title?: string; href?: string }) {
+  return (
+    <header className="page-header">
+      <div className="device-status" aria-hidden="true">
+        <span>10.53</span>
+        <img src="/images/werent/status.svg" alt="" />
+      </div>
+      <div className="page-navigation">
+        {href ? (
+          <Link
+            href={href}
+            className="back-button"
+            aria-label="Back to product"
+          >
+            <img src="/images/werent/back.svg" alt="" />
+          </Link>
+        ) : (
+          <span className="back-button" aria-hidden="true">
+            <img src="/images/werent/back.svg" alt="" />
+          </span>
+        )}
+        {title && <h1>{title}</h1>}
+      </div>
+    </header>
+  );
+}
+
+export function FitSummary({
+  productId,
+  preview = false,
+}: {
+  productId: string;
+  preview?: boolean;
+}) {
+  const { data, isPending, isError, refetch } = useReviewSummary(productId);
+  if (isPending)
+    return (
+      <div className="fit-loading" role="status">
+        Loading fit summary…
+      </div>
+    );
+  if (isError || !data)
+    return (
+      <div className="fit-loading" role="alert">
+        Unable to load fit summary.{" "}
+        <button onClick={() => refetch()} className="text-link">
+          Try again
+        </button>
+      </div>
+    );
+  const distribution = data.fitSummary.distribution;
+  const rows = [
+    ["Small", distribution.runsSmall.percentage],
+    ["True to Size", distribution.trueToSize.percentage],
+    ["Large", distribution.runsLarge.percentage],
+  ] as const;
+  return (
+    <section
+      className={preview ? "fit-summary preview-summary" : "fit-summary"}
+      aria-label="Customer fit summary"
+    >
+      {preview ? (
+        <div className="summary-heading">
+          <h2>REVIEWS ({data.reviewCount})</h2>
+          <Link
+            className="text-link"
+            href={`/products/${encodeURIComponent(productId)}/reviews`}
+          >
+            View More&gt;
+          </Link>
+        </div>
+      ) : (
+        <div className="overall-rating">
+          <strong>3.8</strong>
+          <img src="/images/werent/rating-stars.svg" alt="3.8 out of 5 stars" />
+        </div>
+      )}
+      {preview ? (
+        <img
+          className="preview-rating"
+          src="/images/werent/preview-stars.svg"
+          alt="3.8 out of 5 stars"
+        />
+      ) : (
+        <h2>Fit Scale</h2>
+      )}
+      <div className="fit-distribution">
+        {rows.map(([label, value]) => (
+          <div className="fit-item" key={label}>
+            <span className="fit-percent">{value}%</span>
+            <div
+              className="fit-track"
+              role="meter"
+              aria-label={label}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={value}
+            >
+              <span
+                style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
+              />
+            </div>
+            <span className="fit-label">{label}</span>
+          </div>
+        ))}
+      </div>
+      {data.reviewCount === 0 && (
+        <p className="empty-reviews">No reviews yet.</p>
+      )}
+    </section>
+  );
+}
+
+export function ReviewCard({
+  review,
+  full = false,
+}: {
+  review: Review;
+  full?: boolean;
+}) {
+  const [liked, setLiked] = useState(false);
+  const [expanded, setExpanded] = useState(full);
+  const modal = useRef<HTMLDialogElement>(null);
+  const isLong = review.id === "fatih";
+  return (
+    <Card className="review-card" aria-label={`Review by ${review.name}`}>
+      <CardHeader className="review-card-header">
+        <img
+          className="review-avatar"
+          src={`/images/werent/${review.id}.png`}
+          alt={review.name}
+        />
+        <div className="review-meta">
+          <img
+            src={`/images/werent/${review.rating === 1 ? "one-star" : "five-stars"}.svg`}
+            alt={`${review.rating} out of 5 stars`}
+          />
+          <p>{review.measurements}</p>
+        </div>
+        <button
+          type="button"
+          className={`like-button ${liked ? "is-liked" : ""}`}
+          aria-label={`${liked ? "Unlike" : "Like"} review by ${review.name}`}
+          aria-pressed={liked}
+          onClick={() => setLiked(!liked)}
+        >
+          <img src="/images/werent/like.svg" alt="" />
+          <span>({review.likes + Number(liked)})</span>
+        </button>
+      </CardHeader>
+      <CardContent className="review-card-content">
+        <p className="review-copy">
+          {isLong && !expanded
+            ? review.text.slice(0, review.text.indexOf(" easy to style."))
+            : review.text}
+          {isLong && !expanded && (
+            <>
+              {" "}
+              <button
+                type="button"
+                className="text-link read-more"
+                onClick={() => setExpanded(true)}
+              >
+                Read more &gt;
+              </button>
+            </>
+          )}
+        </p>
+        {review.photo && (
+          <>
+            <button
+              type="button"
+              className="review-photo"
+              aria-label={`Enlarge photo from ${review.name}`}
+              onClick={() => modal.current?.showModal()}
+            >
+              <img
+                src={review.photo}
+                alt="Black kaftan with gold detailing, uploaded with review"
+              />
+            </button>
+            <dialog
+              ref={modal}
+              className="photo-dialog"
+              aria-label="Review photo"
+              onClick={(event) => {
+                if (event.target === event.currentTarget)
+                  modal.current?.close();
+              }}
+            >
+              <div className="photo-dialog-content">
+                <button
+                  type="button"
+                  className="close-photo"
+                  aria-label="Close photo"
+                  onClick={() => modal.current?.close()}
+                >
+                  ×
+                </button>
+                <div className="enlarged-photo">
+                  <img
+                    src={review.photo}
+                    alt="Black kaftan with gold detailing"
+                  />
+                  <a
+                    href="https://www.fplounge.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    source: https://www.fplounge.com/
+                  </a>
+                </div>
+              </div>
+            </dialog>
+          </>
+        )}
+        <time dateTime={review.timestamp}>{review.date}</time>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function ReviewCount({ productId }: { productId: string }) {
+  const { data } = useReviewSummary(productId);
+  return <span>{data ? data.reviewCount : "…"} REVIEWS</span>;
+}

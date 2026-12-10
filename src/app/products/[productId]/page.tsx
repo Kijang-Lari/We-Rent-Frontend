@@ -1,8 +1,9 @@
+import { ProductPageView } from "@/features/reviews/components/product-page";
 export default async function ProductPage({
   params,
 }: {
   params: Promise<{ productId: string }>;
 }) {
-  await params;
-  return null;
+  const { productId } = await params;
+  return <ProductPageView productId={productId} />;
 }
