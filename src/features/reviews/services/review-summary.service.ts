@@ -1,4 +1,5 @@
 import type { ReviewSummaryResponse } from "../types/review-summary.types";
+import { getSummaryUrl, usesMockReviews } from "./review-summary.config";
 const mockSummary: ReviewSummaryResponse = {
   productId: "product-123",
   reviewCount: 24,
@@ -14,18 +15,30 @@ const mockSummary: ReviewSummaryResponse = {
 };
 export async function getReviewSummary(
   productId: string,
+  signal?: AbortSignal,
 ): Promise<ReviewSummaryResponse> {
-  if (process.env.NEXT_PUBLIC_USE_MOCK_API !== "false") {
+  if (usesMockReviews()) {
     await new Promise((resolve) => setTimeout(resolve, 500));
     return { ...mockSummary, productId };
   }
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-  if (!baseUrl) throw new Error("NEXT_PUBLIC_API_BASE_URL is not configured");
-  const response = await fetch(
-    `${baseUrl}/products/${encodeURIComponent(productId)}/review-summary`,
-    { headers: { Accept: "application/json" } },
-  );
+  const response = await fetch(getSummaryUrl(productId), {
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+    credentials:
+      process.env.NEXT_PUBLIC_API_WITH_CREDENTIALS === "true"
+        ? "include"
+        : "same-origin",
+    signal,
+  });
   if (!response.ok)
     throw new Error(`Unable to load review summary (${response.status})`);
-  return response.json() as Promise<ReviewSummaryResponse>;
+  const data = (await response.json()) as ReviewSummaryResponse;
+  if (
+    data.productId !== productId ||
+    !Number.isSafeInteger(data.reviewCount) ||
+    data.reviewCount < 0
+  ) {
+    throw new Error("Invalid review summary response");
+  }
+  return data;
 }

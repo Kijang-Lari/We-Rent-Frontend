@@ -1,15 +1,26 @@
 "use client";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getReviewSummary } from "../services/review-summary.service";
-const pollingInterval = Number(
-  process.env.NEXT_PUBLIC_POLLING_INTERVAL_MS ?? 10_000,
-);
+import {
+  getPollingInterval,
+  reviewSummaryKey,
+} from "../services/review-summary.config";
+import { subscribeToReviewSummary } from "../services/review-summary.events";
+
 export function useReviewSummary(productId: string) {
-  return useQuery({
-    queryKey: ["review-summary", productId],
-    queryFn: () => getReviewSummary(productId),
-    refetchInterval: Number.isFinite(pollingInterval)
-      ? pollingInterval
-      : 10_000,
+  const client = useQueryClient();
+  const query = useQuery({
+    queryKey: reviewSummaryKey(productId),
+    queryFn: ({ signal }) => getReviewSummary(productId, signal),
+    enabled: Boolean(productId),
+    refetchInterval: getPollingInterval(),
+    refetchOnReconnect: "always",
+    refetchOnWindowFocus: "always",
   });
+  useEffect(() => {
+    if (!productId) return;
+    return subscribeToReviewSummary(productId, client);
+  }, [productId, client]);
+  return query;
 }

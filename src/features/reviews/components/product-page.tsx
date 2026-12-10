@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- Local design assets preserve the Figma composition. */
-import Link from "next/link";
-import { reviews } from "../data/reviews";
-import { FitSummary, PageHeader, ReviewCard, ReviewCount } from "./review-ui";
+import { PageHeader } from "./review-ui";
+import { ProductReviewLink, ProductReviews } from "./product-reviews";
 
 export function ProductPageView({ productId }: { productId: string }) {
   return (
@@ -18,16 +17,7 @@ export function ProductPageView({ productId }: { productId: string }) {
         <div className="product-information">
           <section className="product-intro">
             <h1>Black Kaftan with Embellishment</h1>
-            <Link
-              className="product-review-link"
-              href={`/products/${encodeURIComponent(productId)}/reviews`}
-            >
-              <img
-                src="/images/werent/product-stars.svg"
-                alt="3.8 out of 5 stars"
-              />
-              <ReviewCount productId={productId} />
-            </Link>
+            <ProductReviewLink productId={productId} />
             <div className="size-row">
               <span>M</span>
               <a href="#size-guide">VIEW SIZE GUIDE</a>
@@ -89,15 +79,7 @@ export function ProductPageView({ productId }: { productId: string }) {
               alt=""
             />
           </section>
-          <section className="review-preview">
-            <FitSummary productId={productId} preview />
-            <img
-              className="preview-line"
-              src="/images/werent/preview-line.svg"
-              alt=""
-            />
-            <ReviewCard review={reviews[0]} full />
-          </section>
+          <ProductReviews productId={productId} />
         </div>
       </div>
       <footer className="rent-bar">

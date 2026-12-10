@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { reviews } from "../data/reviews";
+import { usesMockReviews } from "../services/review-summary.config";
 import { FitSummary, PageHeader, ReviewCard } from "./review-ui";
 import { useReviewSummary } from "../hooks/use-review-summary";
 
@@ -8,7 +9,9 @@ export function ReviewsPage({ productId }: { productId: string }) {
   const [filter, setFilter] = useState<"all" | "photos" | "newest">("all");
   const [rating, setRating] = useState(0);
   const { data } = useReviewSummary(productId);
-  const visible = reviews.filter(
+  const availableReviews =
+    data && data.reviewCount > 0 && usesMockReviews() ? reviews : [];
+  const visible = availableReviews.filter(
     (review) =>
       (filter !== "photos" || review.photo) &&
       (!rating || review.rating === rating),
@@ -18,7 +21,7 @@ export function ReviewsPage({ productId }: { productId: string }) {
   return (
     <main className="review-page app-shell">
       <PageHeader
-        title={`Reviews (${data?.reviewCount ?? "…"})`}
+        title={data ? `Reviews (${data.reviewCount})` : "Reviews"}
         href={`/products/${encodeURIComponent(productId)}`}
       />
       <div className="reviews-layout">
@@ -70,7 +73,11 @@ export function ReviewsPage({ productId }: { productId: string }) {
           aria-label="Customer reviews"
           aria-live="polite"
         >
-          {visible.length ? (
+          {data && data.reviewCount > 0 && !usesMockReviews() ? (
+            <p className="empty-reviews">
+              Review details are currently unavailable.
+            </p>
+          ) : !data || data.reviewCount === 0 ? null : visible.length ? (
             visible.map((review) => (
               <ReviewCard key={review.id} review={review} />
             ))

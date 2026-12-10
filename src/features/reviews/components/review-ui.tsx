@@ -48,7 +48,7 @@ export function FitSummary({
         Loading fit summary…
       </div>
     );
-  if (isError || !data)
+  if (!data)
     return (
       <div className="fit-loading" role="alert">
         Unable to load fit summary.{" "}
@@ -56,6 +56,22 @@ export function FitSummary({
           Try again
         </button>
       </div>
+    );
+  if (data.reviewCount === 0)
+    return (
+      <section
+        className={preview ? "fit-summary preview-summary" : "fit-summary"}
+        aria-label="Customer fit summary"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {preview && (
+          <div className="summary-heading">
+            <h2>REVIEWS (0)</h2>
+          </div>
+        )}
+        <p className="empty-reviews">Be the first to review</p>
+      </section>
     );
   const distribution = data.fitSummary.distribution;
   const rows = [
@@ -70,7 +86,9 @@ export function FitSummary({
     >
       {preview ? (
         <div className="summary-heading">
-          <h2>REVIEWS ({data.reviewCount})</h2>
+          <h2 aria-live="polite" aria-atomic="true">
+            REVIEWS ({data.reviewCount})
+          </h2>
           <Link
             className="text-link"
             href={`/products/${encodeURIComponent(productId)}/reviews`}
@@ -113,8 +131,13 @@ export function FitSummary({
           </div>
         ))}
       </div>
-      {data.reviewCount === 0 && (
-        <p className="empty-reviews">No reviews yet.</p>
+      {isError && (
+        <p role="status">
+          Review updates unavailable.{" "}
+          <button className="text-link" onClick={() => refetch()}>
+            Try again
+          </button>
+        </p>
       )}
     </section>
   );
@@ -230,6 +253,18 @@ export function ReviewCard({
 }
 
 export function ReviewCount({ productId }: { productId: string }) {
-  const { data } = useReviewSummary(productId);
-  return <span>{data ? data.reviewCount : "…"} REVIEWS</span>;
+  const { data, isPending, isError } = useReviewSummary(productId);
+  return (
+    <span role="status" aria-live="polite" aria-atomic="true">
+      {data
+        ? data.reviewCount === 0
+          ? "Be the first to review"
+          : `${data.reviewCount} REVIEWS`
+        : isPending
+          ? "Loading reviews…"
+          : isError
+            ? "Review count unavailable"
+            : "Reviews"}
+    </span>
+  );
 }
