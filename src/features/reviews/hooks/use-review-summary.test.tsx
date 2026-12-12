@@ -82,6 +82,24 @@ afterEach(() => {
 });
 
 describe("review count acceptance criteria", () => {
+  it.each([0, 7])(
+    "renders count %s without fitting from the API",
+    async (reviewCount) => {
+      getSummary.mockResolvedValue({ reviewCount });
+      renderProduct();
+      await screen.findByRole("heading", { name: `REVIEWS (${reviewCount})` });
+      expect(screen.queryByRole("meter")).not.toBeInTheDocument();
+      expect(
+        screen.queryByAltText("3.8 out of 5 stars"),
+      ).not.toBeInTheDocument();
+      if (reviewCount === 0) {
+        expect(screen.getAllByText("Be the first to review")).toHaveLength(2);
+      } else {
+        expect(screen.getByText("7 REVIEWS")).toBeInTheDocument();
+      }
+    },
+  );
+
   it("shares one SSE stream, refreshes all count locations, and does not double-count repeated events", async () => {
     renderProduct();
     await screen.findByText("24 REVIEWS");
@@ -226,4 +244,43 @@ describe("review count acceptance criteria", () => {
     await screen.findByText("24 REVIEWS");
     expect(MockEventSource.instances).toHaveLength(0);
   });
+});
+
+describe("overall fitting acceptance criteria", () => {
+  it.each([0, 5])(
+    "offers customer support without fit data when review count is %s",
+    async (count) => {
+      getSummary.mockResolvedValue(summary(count));
+      renderProduct();
+      const contact = await screen.findByRole("button", {
+        name: "Contact customer support",
+      });
+      expect(contact).toHaveAttribute("aria-expanded", "false");
+      expect(screen.queryByRole("meter")).not.toBeInTheDocument();
+    },
+  );
+  it.each(["RUNS_SMALL", "TRUE_TO_SIZE", "RUNS_LARGE", "MIXED"] as const)(
+    "displays %s and updates to no fit data after an SSE event",
+    async (overallFit) => {
+      const data = summary(5);
+      data.fitSummary!.totalResponses = 5;
+      data.fitSummary!.overallFit = overallFit;
+      getSummary.mockResolvedValue(data);
+      renderProduct();
+      const labels = {
+        RUNS_SMALL: "Runs small",
+        TRUE_TO_SIZE: "True to size",
+        RUNS_LARGE: "Runs large",
+        MIXED: "Mixed fit",
+      };
+      await screen.findByText(labels[overallFit]);
+      expect(screen.getAllByRole("meter")).toHaveLength(3);
+      getSummary.mockResolvedValue(summary(5));
+      act(() => MockEventSource.instances[0].update());
+      await screen.findByText(
+        "No fit feedback yet. Need help choosing your size?",
+      );
+      expect(screen.queryByRole("meter")).not.toBeInTheDocument();
+    },
+  );
 });

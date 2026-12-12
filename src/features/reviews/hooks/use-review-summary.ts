@@ -14,6 +14,7 @@ export function useReviewSummary(productId: string) {
     queryKey: reviewSummaryKey(productId),
     queryFn: ({ signal }) => getReviewSummary(productId, signal),
     enabled: Boolean(productId),
+    retry: false,
     refetchInterval: getPollingInterval(),
     refetchOnReconnect: "always",
     refetchOnWindowFocus: "always",

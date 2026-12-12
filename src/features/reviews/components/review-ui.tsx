@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useReviewSummary } from "../hooks/use-review-summary";
+import { FitSupport } from "./fit-support";
 import type { Review } from "../data/reviews";
 
 export function PageHeader({ title, href }: { title?: string; href?: string }) {
@@ -34,6 +35,13 @@ export function PageHeader({ title, href }: { title?: string; href?: string }) {
   );
 }
 
+const fitLabels = {
+  RUNS_SMALL: "Runs small",
+  TRUE_TO_SIZE: "True to size",
+  RUNS_LARGE: "Runs large",
+  MIXED: "Mixed fit",
+};
+
 export function FitSummary({
   productId,
   preview = false,
@@ -45,13 +53,13 @@ export function FitSummary({
   if (isPending)
     return (
       <div className="fit-loading" role="status">
-        Loading fit summary…
+        Loading review summary…
       </div>
     );
   if (!data)
     return (
       <div className="fit-loading" role="alert">
-        Unable to load fit summary.{" "}
+        Unable to load review summary.{" "}
         <button onClick={() => refetch()} className="text-link">
           Try again
         </button>
@@ -71,6 +79,42 @@ export function FitSummary({
           </div>
         )}
         <p className="empty-reviews">Be the first to review</p>
+        <FitSupport productId={productId} />
+        {isError && (
+          <p role="status">
+            Review updates unavailable.{" "}
+            <button className="text-link" onClick={() => refetch()}>
+              Try again
+            </button>
+          </p>
+        )}
+      </section>
+    );
+  if (!data.fitSummary)
+    return (
+      <section
+        className={preview ? "fit-summary preview-summary" : "fit-summary"}
+        aria-label="Product review summary"
+      >
+        {preview && (
+          <div className="summary-heading">
+            <h2 aria-live="polite">REVIEWS ({data.reviewCount})</h2>
+            <Link
+              className="text-link"
+              href={`/products/${encodeURIComponent(productId)}/reviews`}
+            >
+              View More&gt;
+            </Link>
+          </div>
+        )}
+        {isError && (
+          <p role="status">
+            Review updates unavailable.{" "}
+            <button className="text-link" onClick={() => refetch()}>
+              Try again
+            </button>
+          </p>
+        )}
       </section>
     );
   const distribution = data.fitSummary.distribution;
@@ -111,26 +155,39 @@ export function FitSummary({
       ) : (
         <h2>Fit Scale</h2>
       )}
-      <div className="fit-distribution">
-        {rows.map(([label, value]) => (
-          <div className="fit-item" key={label}>
-            <span className="fit-percent">{value}%</span>
-            <div
-              className="fit-track"
-              role="meter"
-              aria-label={label}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={value}
-            >
-              <span
-                style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
-              />
-            </div>
-            <span className="fit-label">{label}</span>
+      {data.fitSummary.totalResponses === 0 ? (
+        <FitSupport productId={productId} />
+      ) : (
+        <>
+          <p className="overall-fit" role="status">
+            Overall fit:{" "}
+            <strong>
+              {data.fitSummary.overallFit &&
+                fitLabels[data.fitSummary.overallFit]}
+            </strong>
+          </p>
+          <div className="fit-distribution">
+            {rows.map(([label, value]) => (
+              <div className="fit-item" key={label}>
+                <span className="fit-percent">{value}%</span>
+                <div
+                  className="fit-track"
+                  role="meter"
+                  aria-label={label}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={value}
+                >
+                  <span
+                    style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
+                  />
+                </div>
+                <span className="fit-label">{label}</span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
       {isError && (
         <p role="status">
           Review updates unavailable.{" "}

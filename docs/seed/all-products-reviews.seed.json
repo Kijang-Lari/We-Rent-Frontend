@@ -1,0 +1,308 @@
+[
+  {
+    "id": "20000000-0000-4000-a000-000000000101",
+    "productId": "00000000-0000-4000-a000-000000000001",
+    "reviewerName": "Demo Reviewer 1-1",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih kecil dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_SMALL",
+    "createdAt": "2026-12-01T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000102",
+    "productId": "00000000-0000-4000-a000-000000000001",
+    "reviewerName": "Demo Reviewer 1-2",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih kecil dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_SMALL",
+    "createdAt": "2026-12-02T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000103",
+    "productId": "00000000-0000-4000-a000-000000000001",
+    "reviewerName": "Demo Reviewer 1-3",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih kecil dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_SMALL",
+    "createdAt": "2026-12-03T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000104",
+    "productId": "00000000-0000-4000-a000-000000000001",
+    "reviewerName": "Demo Reviewer 1-4",
+    "rating": 5,
+    "comment": "Ukuran sesuai harapan dan nyaman saat dipakai.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-04T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000105",
+    "productId": "00000000-0000-4000-a000-000000000001",
+    "reviewerName": "Demo Reviewer 1-5",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih besar dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_LARGE",
+    "createdAt": "2026-12-05T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000106",
+    "productId": "00000000-0000-4000-a000-000000000001",
+    "reviewerName": "Demo Reviewer 1-6",
+    "rating": 4,
+    "comment": "Bahan dan tampilannya bagus. Saya tidak memberikan penilaian fitting.",
+    "fitFeedback": null,
+    "createdAt": "2026-12-06T03:00:00.000Z"
+  },
+  {
+    "id": "10000000-0000-4000-a000-000000000001",
+    "productId": "00000000-0000-4000-a000-000000000002",
+    "reviewerName": "Demo Reviewer 1",
+    "rating": 4,
+    "comment": "Ukuran terasa sedikit lebih kecil dari yang saya harapkan.",
+    "fitFeedback": "RUNS_SMALL",
+    "createdAt": "2026-12-01T03:00:00.000Z"
+  },
+  {
+    "id": "10000000-0000-4000-a000-000000000002",
+    "productId": "00000000-0000-4000-a000-000000000002",
+    "reviewerName": "Demo Reviewer 2",
+    "rating": 5,
+    "comment": "Ukuran sesuai ekspektasi dan nyaman dipakai.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-02T03:00:00.000Z"
+  },
+  {
+    "id": "10000000-0000-4000-a000-000000000003",
+    "productId": "00000000-0000-4000-a000-000000000002",
+    "reviewerName": "Demo Reviewer 3",
+    "rating": 4,
+    "comment": "Pas sesuai ukuran yang biasa saya gunakan.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-03T03:00:00.000Z"
+  },
+  {
+    "id": "10000000-0000-4000-a000-000000000004",
+    "productId": "00000000-0000-4000-a000-000000000002",
+    "reviewerName": "Demo Reviewer 4",
+    "rating": 5,
+    "comment": "Potongan dan ukurannya sesuai harapan.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-04T03:00:00.000Z"
+  },
+  {
+    "id": "10000000-0000-4000-a000-000000000005",
+    "productId": "00000000-0000-4000-a000-000000000002",
+    "reviewerName": "Demo Reviewer 5",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih besar dari yang saya harapkan.",
+    "fitFeedback": "RUNS_LARGE",
+    "createdAt": "2026-12-05T03:00:00.000Z"
+  },
+  {
+    "id": "10000000-0000-4000-a000-000000000006",
+    "productId": "00000000-0000-4000-a000-000000000002",
+    "reviewerName": "Demo Reviewer 6",
+    "rating": 4,
+    "comment": "Warna dan bahannya bagus. Saya tidak memberikan penilaian fitting.",
+    "fitFeedback": null,
+    "createdAt": "2026-12-06T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000301",
+    "productId": "00000000-0000-4000-a000-000000000003",
+    "reviewerName": "Demo Reviewer 3-1",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih kecil dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_SMALL",
+    "createdAt": "2026-12-01T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000302",
+    "productId": "00000000-0000-4000-a000-000000000003",
+    "reviewerName": "Demo Reviewer 3-2",
+    "rating": 5,
+    "comment": "Ukuran sesuai harapan dan nyaman saat dipakai.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-02T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000303",
+    "productId": "00000000-0000-4000-a000-000000000003",
+    "reviewerName": "Demo Reviewer 3-3",
+    "rating": 5,
+    "comment": "Ukuran sesuai harapan dan nyaman saat dipakai.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-03T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000304",
+    "productId": "00000000-0000-4000-a000-000000000003",
+    "reviewerName": "Demo Reviewer 3-4",
+    "rating": 5,
+    "comment": "Ukuran sesuai harapan dan nyaman saat dipakai.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-04T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000305",
+    "productId": "00000000-0000-4000-a000-000000000003",
+    "reviewerName": "Demo Reviewer 3-5",
+    "rating": 5,
+    "comment": "Ukuran sesuai harapan dan nyaman saat dipakai.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-05T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000306",
+    "productId": "00000000-0000-4000-a000-000000000003",
+    "reviewerName": "Demo Reviewer 3-6",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih besar dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_LARGE",
+    "createdAt": "2026-12-06T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000307",
+    "productId": "00000000-0000-4000-a000-000000000003",
+    "reviewerName": "Demo Reviewer 3-7",
+    "rating": 4,
+    "comment": "Bahan dan tampilannya bagus. Saya tidak memberikan penilaian fitting.",
+    "fitFeedback": null,
+    "createdAt": "2026-12-07T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000401",
+    "productId": "00000000-0000-4000-a000-000000000004",
+    "reviewerName": "Demo Reviewer 4-1",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih kecil dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_SMALL",
+    "createdAt": "2026-12-01T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000402",
+    "productId": "00000000-0000-4000-a000-000000000004",
+    "reviewerName": "Demo Reviewer 4-2",
+    "rating": 5,
+    "comment": "Ukuran sesuai harapan dan nyaman saat dipakai.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-02T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000403",
+    "productId": "00000000-0000-4000-a000-000000000004",
+    "reviewerName": "Demo Reviewer 4-3",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih besar dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_LARGE",
+    "createdAt": "2026-12-03T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000404",
+    "productId": "00000000-0000-4000-a000-000000000004",
+    "reviewerName": "Demo Reviewer 4-4",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih besar dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_LARGE",
+    "createdAt": "2026-12-04T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000405",
+    "productId": "00000000-0000-4000-a000-000000000004",
+    "reviewerName": "Demo Reviewer 4-5",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih besar dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_LARGE",
+    "createdAt": "2026-12-05T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000406",
+    "productId": "00000000-0000-4000-a000-000000000004",
+    "reviewerName": "Demo Reviewer 4-6",
+    "rating": 4,
+    "comment": "Bahan dan tampilannya bagus. Saya tidak memberikan penilaian fitting.",
+    "fitFeedback": null,
+    "createdAt": "2026-12-06T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000501",
+    "productId": "00000000-0000-4000-a000-000000000005",
+    "reviewerName": "Demo Reviewer 5-1",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih kecil dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_SMALL",
+    "createdAt": "2026-12-01T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000502",
+    "productId": "00000000-0000-4000-a000-000000000005",
+    "reviewerName": "Demo Reviewer 5-2",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih kecil dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_SMALL",
+    "createdAt": "2026-12-02T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000503",
+    "productId": "00000000-0000-4000-a000-000000000005",
+    "reviewerName": "Demo Reviewer 5-3",
+    "rating": 5,
+    "comment": "Ukuran sesuai harapan dan nyaman saat dipakai.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-03T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000504",
+    "productId": "00000000-0000-4000-a000-000000000005",
+    "reviewerName": "Demo Reviewer 5-4",
+    "rating": 5,
+    "comment": "Ukuran sesuai harapan dan nyaman saat dipakai.",
+    "fitFeedback": "TRUE_TO_SIZE",
+    "createdAt": "2026-12-04T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000505",
+    "productId": "00000000-0000-4000-a000-000000000005",
+    "reviewerName": "Demo Reviewer 5-5",
+    "rating": 4,
+    "comment": "Ukuran terasa lebih besar dari ukuran yang biasa saya gunakan.",
+    "fitFeedback": "RUNS_LARGE",
+    "createdAt": "2026-12-05T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000506",
+    "productId": "00000000-0000-4000-a000-000000000005",
+    "reviewerName": "Demo Reviewer 5-6",
+    "rating": 4,
+    "comment": "Bahan dan tampilannya bagus. Saya tidak memberikan penilaian fitting.",
+    "fitFeedback": null,
+    "createdAt": "2026-12-06T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000601",
+    "productId": "00000000-0000-4000-a000-000000000006",
+    "reviewerName": "Demo Reviewer 6-1",
+    "rating": 4,
+    "comment": "Bahan dan tampilannya bagus. Saya tidak memberikan penilaian fitting.",
+    "fitFeedback": null,
+    "createdAt": "2026-12-01T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000602",
+    "productId": "00000000-0000-4000-a000-000000000006",
+    "reviewerName": "Demo Reviewer 6-2",
+    "rating": 4,
+    "comment": "Bahan dan tampilannya bagus. Saya tidak memberikan penilaian fitting.",
+    "fitFeedback": null,
+    "createdAt": "2026-12-02T03:00:00.000Z"
+  },
+  {
+    "id": "20000000-0000-4000-a000-000000000603",
+    "productId": "00000000-0000-4000-a000-000000000006",
+    "reviewerName": "Demo Reviewer 6-3",
+    "rating": 4,
+    "comment": "Bahan dan tampilannya bagus. Saya tidak memberikan penilaian fitting.",
+    "fitFeedback": null,
+    "createdAt": "2026-12-03T03:00:00.000Z"
+  }
+]

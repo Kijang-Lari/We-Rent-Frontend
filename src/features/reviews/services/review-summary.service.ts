@@ -1,5 +1,6 @@
 import type { ReviewSummaryResponse } from "../types/review-summary.types";
 import { getSummaryUrl, usesMockReviews } from "./review-summary.config";
+import { isReviewSummary } from "./fit-summary";
 const mockSummary: ReviewSummaryResponse = {
   productId: "product-123",
   reviewCount: 24,
@@ -22,23 +23,31 @@ export async function getReviewSummary(
     return { ...mockSummary, productId };
   }
   const response = await fetch(getSummaryUrl(productId), {
+    method: "GET",
     headers: { Accept: "application/json" },
     cache: "no-store",
     credentials:
       process.env.NEXT_PUBLIC_API_WITH_CREDENTIALS === "true"
         ? "include"
         : "same-origin",
-    signal,
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(10_000)])
+      : AbortSignal.timeout(10_000),
   });
   if (!response.ok)
     throw new Error(`Unable to load review summary (${response.status})`);
-  const data = (await response.json()) as ReviewSummaryResponse;
-  if (
-    data.productId !== productId ||
-    !Number.isSafeInteger(data.reviewCount) ||
-    data.reviewCount < 0
-  ) {
+  const data: unknown = await response.json();
+  if (!data || typeof data !== "object") {
     throw new Error("Invalid review summary response");
   }
-  return data;
+  const payload = data as Record<string, unknown>;
+  const countSummary = {
+    productId: payload.productId,
+    reviewCount: payload.reviewCount,
+  };
+  if (!isReviewSummary(countSummary, productId)) {
+    throw new Error("Invalid review summary response");
+  }
+  // Fitting is a separate, unfinished API contract; it must not block the count.
+  return isReviewSummary(data, productId) ? data : countSummary;
 }

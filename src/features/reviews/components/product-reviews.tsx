@@ -13,7 +13,7 @@ export function ProductReviewLink({ productId }: { productId: string }) {
       className="product-review-link"
       href={`/products/${encodeURIComponent(productId)}/reviews`}
     >
-      {data && data.reviewCount > 0 && (
+      {data && data.reviewCount > 0 && usesMockReviews() && (
         <img src="/images/werent/product-stars.svg" alt="3.8 out of 5 stars" />
       )}
       <ReviewCount productId={productId} />

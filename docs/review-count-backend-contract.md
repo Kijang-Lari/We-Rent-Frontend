@@ -7,16 +7,19 @@ FE untuk user story Number of Review membaca agregat database melalui REST dan m
 Tambahkan ke `.env.local`, lalu restart server frontend:
 
 ```env
-NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+API_BASE_URL=http://localhost:3002
+NEXT_PUBLIC_API_BASE_URL=/api/backend
 NEXT_PUBLIC_USE_MOCK_API=false
-NEXT_PUBLIC_REALTIME_MODE=sse
+NEXT_PUBLIC_REALTIME_MODE=polling
 NEXT_PUBLIC_POLLING_INTERVAL_MS=10000
 NEXT_PUBLIC_API_WITH_CREDENTIALS=false
 ```
 
-Gunakan URL BE yang dapat diakses browser. Pada pengujian lewat ponsel, `localhost` mengarah ke ponsel; gunakan alamat LAN komputer BE. Jangan memakai port FE sebagai API base URL. Environment `NEXT_PUBLIC_*` dibaca ke bundle browser saat build, jadi production perlu dibuild ulang ketika nilainya berubah. Mode `polling` menonaktifkan SSE; mode mock tidak membuka koneksi BE.
+Konfigurasi default memakai proxy Next.js `/api/backend/products/*` menuju `API_BASE_URL`. Browser mengakses origin FE yang sama, sehingga request produk dan review tidak bergantung pada CORS BE. Restart frontend setelah mengubah konfigurasi proxy. Jika mengakses BE langsung, gunakan URL BE yang dapat diakses browser. Pada pengujian lewat ponsel, `localhost` mengarah ke ponsel; gunakan alamat LAN komputer BE. Jangan memakai port FE sebagai API base URL. Environment `NEXT_PUBLIC_*` dibaca ke bundle browser saat build, jadi production perlu dibuild ulang ketika nilainya berubah. Mode `polling` menonaktifkan SSE; mode mock tidak membuka koneksi BE.
 
 ## 1. Agregat review
+
+Integrasi jumlah review tidak memerlukan fitting. Respons minimal yang diterima adalah `{"reviewCount": 0}`. `productId` opsional; jika dikirim, nilainya harus sesuai ID yang diminta. `fitSummary` opsional atau null selama API fitting belum siap. FE tetap menampilkan jumlah review, loading/error, dan **Be the first to review** untuk nilai nol tanpa membuat distribusi fitting palsu. Struktur lengkap di bawah berlaku jika backend sudah menyediakan fitting.
 
 `GET /products/:productId/review-summary`
 
@@ -37,9 +40,9 @@ Gunakan URL BE yang dapat diakses browser. Pada pengujian lewat ponsel, `localho
 ```
 
 - `reviewCount`: integer >= 0, dihitung oleh BE dari review yang termasuk kebijakan publikasi produk. Bukan panjang daftar yang sudah dipaginasi.
-- `productId` harus sama dengan ID produk yang diminta. Request gagal atau respons invalid ditampilkan sebagai error, bukan dianggap 0 review.
+- Jika disertakan, `productId` harus sama dengan ID produk yang diminta. Request gagal atau respons invalid ditampilkan sebagai error, bukan dianggap 0 review.
 - `overallFit`: `RUNS_SMALL`, `TRUE_TO_SIZE`, `RUNS_LARGE`, `MIXED`, atau `null`.
-- Jika tidak ada review, kirim 200 dengan `reviewCount: 0`, `totalResponses: 0`, `overallFit: null`, dan semua count/percentage distribusi 0.
+- Jika tidak ada review, kirim 200 dengan `reviewCount: 0`. Jika fitting juga disertakan, gunakan `totalResponses: 0`, `overallFit: null`, dan semua count/percentage distribusi 0.
 - Gunakan respons terbaru; hindari cache CDN/server yang mengembalikan count lama setelah event diterbitkan. FE melakukan request `cache: no-store`.
 
 ## 2. Notifikasi SSE
@@ -91,3 +94,24 @@ Izinkan origin FE pada REST dan SSE. Default endpoint summary diasumsikan publik
 7. Kembalikan HTTP error dari summary; FE tidak boleh mengarang count 0.
 
 Perhitungan database dan penerbitan event adalah tanggung jawab BE. Tes FE memakai stub agar kontrak dan perilaku UI dapat diperiksa sebelum BE tersedia; kelulusan end-to-end dengan BE nyata tetap perlu diverifikasi bersama tim.
+
+## Overall Fitting: aturan agregasi dan CTA
+
+Kontrak algoritma yang diusulkan untuk BE (perlu disepakati tim):
+
+- Gunakan review terpublikasi untuk produk yang diminta. `reviewCount` menghitung semua review tersebut; `totalResponses` hanya menghitung review dengan satu jawaban fitting valid.
+- Kelompokkan jawaban menjadi `RUNS_SMALL`, `TRUE_TO_SIZE`, dan `RUNS_LARGE`. Jumlah ketiga count harus sama dengan `totalResponses`, dan tidak melebihi `reviewCount`.
+- Persentase setiap kategori = count / totalResponses × 100. Pembulatan ke integer atau dua desimal diperbolehkan.
+- `overallFit` adalah kategori dengan count terbanyak, bukan rata-rata ukuran. Jika dua atau tiga kategori sama-sama tertinggi, gunakan `MIXED`. Jika totalResponses nol, gunakan null dan seluruh count/persentase nol.
+- FE memvalidasi struktur, total, persentase, dan hasil overallFit sebelum memasukkan respons ke cache. Respons invalid menjadi error/retry; data terakhir yang valid dipertahankan saat refetch gagal.
+- Perubahan jawaban fitting juga harus memicu `review-summary.updated` setelah commit, meskipun jumlah review tidak berubah.
+
+FE menampilkan label overall fit di atas distribusi. Bila tidak ada jawaban fitting, FE menyembunyikan grafik dan menampilkan bantuan memilih ukuran. Kondisi ini berlaku untuk reviewCount nol maupun positif.
+
+CTA **Contact customer support** membuka formulir inline: email pengguna dan pertanyaan ukuran wajib diisi. ID produk dan URL produk disertakan otomatis. Formulir mengirim POST dengan header `Accept: application/json` ke `https://formspree.io/f/xdegnwoz`, sesuai [pola AJAX Formspree](https://formspree.io/blog/formspree-ajax/). Endpoint publik ini bukan API key. Override dengan `NEXT_PUBLIC_FORMSPREE_ENDPOINT` jika diperlukan lalu build ulang; konfigurasi lama `NEXT_PUBLIC_CUSTOMER_SUPPORT_URL` tidak lagi dipakai.
+
+Tombol kirim dinonaktifkan selama request berlangsung. Respons sukses menampilkan konfirmasi penerimaan; HTTP error, jaringan gagal, atau timeout 20 detik mempertahankan input dan memberi opsi mencoba lagi. Konfirmasi hanya berarti endpoint menerima request, bukan bukti email sudah tiba.
+
+Verifikasi manual dengan akun tim: pastikan form aktif, penerima email terverifikasi, dan pengaturan domain/CAPTCHA sesuai deployment. Kirim satu pertanyaan dari browser, cek dashboard Formspree dan inbox, lalu pastikan tim dapat membalas ke email pengguna. Tes otomatis memakai fetch mock dan tidak mengirim email nyata.
+
+Tambahkan verifikasi BE: kategori dominan masing-masing, hasil seri, review tanpa jawaban fit, nol review, dan perubahan fit melalui SSE tanpa perubahan count. Pastikan CTA membuka formulir dan pesan sampai ke kanal support yang benar. Tes lokal FE tidak membuktikan implementasi agregasi database atau ketersediaan support produksi.

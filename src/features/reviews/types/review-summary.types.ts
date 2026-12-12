@@ -5,9 +5,9 @@ export interface FitDistributionItem {
   percentage: number;
 }
 export interface ReviewSummaryResponse {
-  productId: string;
+  productId?: string;
   reviewCount: number;
-  fitSummary: {
+  fitSummary?: {
     totalResponses: number;
     overallFit: OverallFit;
     distribution: {
@@ -15,5 +15,5 @@ export interface ReviewSummaryResponse {
       trueToSize: FitDistributionItem;
       runsLarge: FitDistributionItem;
     };
-  };
+  } | null;
 }

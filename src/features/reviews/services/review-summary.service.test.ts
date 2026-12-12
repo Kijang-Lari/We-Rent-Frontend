@@ -7,6 +7,45 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe("getReviewSummary integration contract", () => {
+  it("accepts the current backend fitting placeholder without blocking the review count", async () => {
+    vi.stubEnv("NEXT_PUBLIC_USE_MOCK_API", "false");
+    vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", "http://localhost:3002");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          reviewCount: 6,
+          fitSummary: {
+            totalResponses: 0,
+            overallFit: null,
+            distribution: { RUNS_SMALL: 0, TRUE_TO_SIZE: 0, RUNS_LARGE: 0 },
+          },
+        }),
+      }),
+    );
+    await expect(
+      getReviewSummary("00000000-0000-4000-a000-000000000002"),
+    ).resolves.toEqual({ reviewCount: 6 });
+  });
+
+  it.each([0, 7])(
+    "accepts count %s without fitting or product ID",
+    async (reviewCount) => {
+      vi.stubEnv("NEXT_PUBLIC_USE_MOCK_API", "false");
+      vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", "http://localhost:3002");
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValue({ ok: true, json: async () => ({ reviewCount }) }),
+      );
+      await expect(getReviewSummary("product-123")).resolves.toEqual({
+        reviewCount,
+      });
+    },
+  );
+
   it("returns aggregate mock data without requesting the backend", async () => {
     vi.stubEnv("NEXT_PUBLIC_USE_MOCK_API", "true");
     const fetch = vi.fn();
@@ -20,21 +59,39 @@ describe("getReviewSummary integration contract", () => {
     vi.stubEnv("NEXT_PUBLIC_USE_MOCK_API", "false");
     vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", "https://backend.test/api/");
     vi.stubEnv("NEXT_PUBLIC_API_WITH_CREDENTIALS", "true");
-    const data = { productId: "product/123", reviewCount: 0 };
+    const data = {
+      productId: "product/123",
+      reviewCount: 0,
+      fitSummary: {
+        totalResponses: 0,
+        overallFit: null,
+        distribution: {
+          runsSmall: { count: 0, percentage: 0 },
+          trueToSize: { count: 0, percentage: 0 },
+          runsLarge: { count: 0, percentage: 0 },
+        },
+      },
+    };
     const fetch = vi
       .fn()
       .mockResolvedValue({ ok: true, json: async () => data });
     vi.stubGlobal("fetch", fetch);
-    const signal = new AbortController().signal;
+    const controller = new AbortController();
+    const signal = controller.signal;
     expect(await getReviewSummary("product/123", signal)).toEqual(data);
     expect(fetch).toHaveBeenCalledWith(
       "https://backend.test/api/products/product%2F123/review-summary",
       expect.objectContaining({
+        method: "GET",
         cache: "no-store",
-        signal,
+        signal: expect.any(AbortSignal),
         credentials: "include",
       }),
     );
+    const requestSignal = fetch.mock.calls[0][1].signal as AbortSignal;
+    expect(requestSignal.aborted).toBe(false);
+    controller.abort();
+    expect(requestSignal.aborted).toBe(true);
   });
   it("rejects failed requests instead of inventing a zero count", async () => {
     vi.stubEnv("NEXT_PUBLIC_USE_MOCK_API", "false");

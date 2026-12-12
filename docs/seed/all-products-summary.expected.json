@@ -1,0 +1,98 @@
+[
+  {
+    "productId": "00000000-0000-4000-a000-000000000001",
+    "productName": "Lilac Embroidered Maxi Dress",
+    "expectedResponse": {
+      "reviewCount": 6,
+      "fitSummary": {
+        "totalResponses": 5,
+        "overallFit": "RUNS_SMALL",
+        "distribution": {
+          "RUNS_SMALL": 60.0,
+          "TRUE_TO_SIZE": 20.0,
+          "RUNS_LARGE": 20.0
+        }
+      }
+    }
+  },
+  {
+    "productId": "00000000-0000-4000-a000-000000000002",
+    "productName": "Blush Pink Ruffle Kaftan",
+    "expectedResponse": {
+      "reviewCount": 6,
+      "fitSummary": {
+        "totalResponses": 5,
+        "overallFit": "TRUE_TO_SIZE",
+        "distribution": {
+          "RUNS_SMALL": 20,
+          "TRUE_TO_SIZE": 60,
+          "RUNS_LARGE": 20
+        }
+      }
+    }
+  },
+  {
+    "productId": "00000000-0000-4000-a000-000000000003",
+    "productName": "Maroon Embroidered Maxi Dress",
+    "expectedResponse": {
+      "reviewCount": 7,
+      "fitSummary": {
+        "totalResponses": 6,
+        "overallFit": "TRUE_TO_SIZE",
+        "distribution": {
+          "RUNS_SMALL": 16.67,
+          "TRUE_TO_SIZE": 66.67,
+          "RUNS_LARGE": 16.67
+        }
+      }
+    }
+  },
+  {
+    "productId": "00000000-0000-4000-a000-000000000004",
+    "productName": "Sky Blue Embellished Maxi Dress",
+    "expectedResponse": {
+      "reviewCount": 6,
+      "fitSummary": {
+        "totalResponses": 5,
+        "overallFit": "RUNS_LARGE",
+        "distribution": {
+          "RUNS_SMALL": 20.0,
+          "TRUE_TO_SIZE": 20.0,
+          "RUNS_LARGE": 60.0
+        }
+      }
+    }
+  },
+  {
+    "productId": "00000000-0000-4000-a000-000000000005",
+    "productName": "Navy Cape Maxi Dress",
+    "expectedResponse": {
+      "reviewCount": 6,
+      "fitSummary": {
+        "totalResponses": 5,
+        "overallFit": "MIXED",
+        "distribution": {
+          "RUNS_SMALL": 40.0,
+          "TRUE_TO_SIZE": 40.0,
+          "RUNS_LARGE": 20.0
+        }
+      }
+    }
+  },
+  {
+    "productId": "00000000-0000-4000-a000-000000000006",
+    "productName": "White Embroidered Maxi Dress",
+    "expectedResponse": {
+      "reviewCount": 3,
+      "fitSummary": {
+        "totalResponses": 0,
+        "overallFit": null,
+        "distribution": {
+          "RUNS_SMALL": 0,
+          "TRUE_TO_SIZE": 0,
+          "RUNS_LARGE": 0
+        }
+      }
+    }
+  }
+]

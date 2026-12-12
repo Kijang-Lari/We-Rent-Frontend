@@ -660,3 +660,50 @@ select:focus-visible {
     padding-bottom: 80px;
   }
 }
+
+.overall-fit,
+.fit-empty {
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.fit-empty .text-link {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+.fit-support-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.fit-support-form input,
+.fit-support-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: white;
+  font-size: 16px;
+}
+.fit-support-form textarea {
+  resize: vertical;
+}
+.fit-support-form button {
+  min-height: 44px;
+  padding: 10px 16px;
+  background: #222;
+  color: white;
+  border-radius: 4px;
+}
+.fit-support-form button:disabled {
+  opacity: 0.6;
+}
+.fit-support-form .support-note {
+  font-size: 12px;
+}
