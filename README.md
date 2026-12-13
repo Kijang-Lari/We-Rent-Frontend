@@ -2,6 +2,13 @@
 
 Next.js + TypeScript + Tailwind, dengan Card dari shadcn/ui. UI mengikuti file Figma WeRent Review Page dan memakai layout mobile first.
 
+## Live demo
+
+- Produk: https://we-rent-frontend-pi.vercel.app/products/product-123
+- Review: https://we-rent-frontend-pi.vercel.app/products/product-123/reviews
+
+Versi live di Vercel memakai data contoh (`NEXT_PUBLIC_USE_MOCK_API=true`) karena backend belum terhubung. Setelah backend siap, ubah variabel tersebut menjadi `false`, isi `API_BASE_URL`, lalu redeploy.
+
 ## Menjalankan aplikasi
 
 ```bash
