@@ -1,6 +1,6 @@
 import type { ReviewSummaryResponse } from "../types/review-summary.types";
 import { getSummaryUrl, usesMockReviews } from "./review-summary.config";
-import { isReviewSummary } from "./fit-summary";
+import { isReviewSummary, normalizeReviewSummary } from "./fit-summary";
 const mockSummary: ReviewSummaryResponse = {
   productId: "product-123",
   reviewCount: 24,
@@ -48,6 +48,6 @@ export async function getReviewSummary(
   if (!isReviewSummary(countSummary, productId)) {
     throw new Error("Invalid review summary response");
   }
-  // Fitting is a separate, unfinished API contract; it must not block the count.
-  return isReviewSummary(data, productId) ? data : countSummary;
+  // Invalid fitting must not discard a valid review count.
+  return normalizeReviewSummary(payload, productId) ?? countSummary;
 }

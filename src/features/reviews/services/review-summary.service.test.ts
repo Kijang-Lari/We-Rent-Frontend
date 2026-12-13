@@ -26,7 +26,14 @@ describe("getReviewSummary integration contract", () => {
     );
     await expect(
       getReviewSummary("00000000-0000-4000-a000-000000000002"),
-    ).resolves.toEqual({ reviewCount: 6 });
+    ).resolves.toMatchObject({
+      reviewCount: 6,
+      fitSummary: {
+        totalResponses: 0,
+        overallFit: null,
+        distribution: { runsSmall: { count: 0, percentage: 0 } },
+      },
+    });
   });
 
   it.each([0, 7])(

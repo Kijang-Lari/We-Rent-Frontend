@@ -115,3 +115,9 @@ Tombol kirim dinonaktifkan selama request berlangsung. Respons sukses menampilka
 Verifikasi manual dengan akun tim: pastikan form aktif, penerima email terverifikasi, dan pengaturan domain/CAPTCHA sesuai deployment. Kirim satu pertanyaan dari browser, cek dashboard Formspree dan inbox, lalu pastikan tim dapat membalas ke email pengguna. Tes otomatis memakai fetch mock dan tidak mengirim email nyata.
 
 Tambahkan verifikasi BE: kategori dominan masing-masing, hasil seri, review tanpa jawaban fit, nol review, dan perubahan fit melalui SSE tanpa perubahan count. Pastikan CTA membuka formulir dan pesan sampai ke kanal support yang benar. Tes lokal FE tidak membuktikan implementasi agregasi database atau ketersediaan support produksi.
+
+## Integrasi fitting BE (aktif)
+
+FE menerima `fitSummary.distribution` dengan key enum `RUNS_SMALL`, `TRUE_TO_SIZE`, `RUNS_LARGE`; setiap key berisi `{ "count": 1, "percentage": 20 }`. Adapter memetakan key tersebut ke model grafik internal. Jumlah kategori harus sesuai `totalResponses`, tidak melebihi `reviewCount`, dan `overallFit` harus sesuai kategori terbanyak (seri: `MIXED`). Persentase boleh dibulatkan.
+
+Grafik menampilkan label overall, jumlah jawaban, serta tiga batang persentase. Total jawaban nol menampilkan CTA customer support. Placeholder lama dengan tiga angka nol masih diterima hanya jika total jawaban nol. Data fitting invalid tidak menghilangkan jumlah review; grafik disembunyikan dengan pesan unavailable dan CTA support. Rating contoh tidak ditampilkan dalam mode API. Polling yang sudah ada memperbarui grafik dan count bersama.

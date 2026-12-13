@@ -65,3 +65,35 @@ export function isReviewSummary(
       ) <= 0.51,
   );
 }
+
+// Backend enum keys map to the UI model without recalculating its aggregates.
+export function normalizeReviewSummary(
+  value: Record<string, unknown>,
+  productId: string,
+): ReviewSummaryResponse | null {
+  if (isReviewSummary(value, productId)) return value;
+  const fit = value.fitSummary;
+  if (!fit || typeof fit !== "object") return null;
+  const raw = fit as Record<string, unknown>;
+  if (!raw.distribution || typeof raw.distribution !== "object") return null;
+  const distribution = raw.distribution as Record<string, unknown>;
+  const item = (key: string) => {
+    const entry = distribution[key];
+    // Older backend versions used numeric zeros for the empty placeholder.
+    return raw.totalResponses === 0 && entry === 0
+      ? { count: 0, percentage: 0 }
+      : entry;
+  };
+  const normalized = {
+    ...value,
+    fitSummary: {
+      ...raw,
+      distribution: {
+        runsSmall: item("RUNS_SMALL"),
+        trueToSize: item("TRUE_TO_SIZE"),
+        runsLarge: item("RUNS_LARGE"),
+      },
+    },
+  };
+  return isReviewSummary(normalized, productId) ? normalized : null;
+}

@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useReviewSummary } from "../hooks/use-review-summary";
+import { usesMockReviews } from "../services/review-summary.config";
 import { FitSupport } from "./fit-support";
 import type { Review } from "../data/reviews";
 
@@ -107,6 +108,8 @@ export function FitSummary({
             </Link>
           </div>
         )}
+        <p role="status">Fit information is currently unavailable.</p>
+        <FitSupport productId={productId} />
         {isError && (
           <p role="status">
             Review updates unavailable.{" "}
@@ -119,9 +122,9 @@ export function FitSummary({
     );
   const distribution = data.fitSummary.distribution;
   const rows = [
-    ["Small", distribution.runsSmall.percentage],
+    ["Runs small", distribution.runsSmall.percentage],
     ["True to Size", distribution.trueToSize.percentage],
-    ["Large", distribution.runsLarge.percentage],
+    ["Runs large", distribution.runsLarge.percentage],
   ] as const;
   return (
     <section
@@ -140,20 +143,20 @@ export function FitSummary({
             View More&gt;
           </Link>
         </div>
-      ) : (
+      ) : usesMockReviews() ? (
         <div className="overall-rating">
           <strong>3.8</strong>
           <img src="/images/werent/rating-stars.svg" alt="3.8 out of 5 stars" />
         </div>
-      )}
-      {preview ? (
+      ) : null}
+      {preview && usesMockReviews() ? (
         <img
           className="preview-rating"
           src="/images/werent/preview-stars.svg"
           alt="3.8 out of 5 stars"
         />
       ) : (
-        <h2>Fit Scale</h2>
+        <h2>Overall fitting</h2>
       )}
       {data.fitSummary.totalResponses === 0 ? (
         <FitSupport productId={productId} />
@@ -166,7 +169,14 @@ export function FitSummary({
                 fitLabels[data.fitSummary.overallFit]}
             </strong>
           </p>
-          <div className="fit-distribution">
+          <p className="fit-response-count">
+            Based on {data.fitSummary.totalResponses} fit responses
+          </p>
+          <div
+            className="fit-distribution"
+            role="group"
+            aria-label="Fit distribution"
+          >
             {rows.map(([label, value]) => (
               <div className="fit-item" key={label}>
                 <span className="fit-percent">{value}%</span>

@@ -1,9 +1,27 @@
 /**
- * WeRent fitting seed — 34 reviews / 6 products, matching the shared JSON fixtures.
- * Copy this file to prisma/seed.ts in the backend repository.
- * Only schema-supported fields are persisted; rating/comment/reviewerName are omitted.
- * Existing legacy demo reviews cause a conflict: use a separate demo database
- * or have the BE owner reconcile those rows before applying this dataset.
+ * Seed fitting WeRent: 34 review untuk 6 produk dari katalog BE.
+ * Salin file ini ke prisma/seed.ts pada repository BE; JSON tidak perlu disalin
+ * karena seluruh data sudah disertakan di file ini.
+ * Hanya field schema Review yang disimpan: id, productId, fitFeedback, createdAt.
+ * reviewerName, rating, dan comment tidak tersedia di schema BE saat ini.
+ *
+ * Pemetaan produk dan hasil fitting yang diharapkan:
+ * ID                                   | Nama                            | Review | Jawaban | Overall
+ * 00000000-0000-4000-a000-000000000001   | Lilac Embroidered Maxi Dress     | 6      | 5       | RUNS_SMALL
+ * 00000000-0000-4000-a000-000000000002   | Blush Pink Ruffle Kaftan         | 6      | 5       | TRUE_TO_SIZE
+ * 00000000-0000-4000-a000-000000000003   | Maroon Embroidered Maxi Dress    | 7      | 6       | TRUE_TO_SIZE
+ * 00000000-0000-4000-a000-000000000004   | Sky Blue Embellished Maxi Dress  | 6      | 5       | RUNS_LARGE
+ * 00000000-0000-4000-a000-000000000005   | Navy Cape Maxi Dress            | 6      | 5       | MIXED
+ * 00000000-0000-4000-a000-000000000006   | White Embroidered Maxi Dress     | 3      | 0       | null
+ *
+ * ID produk adalah ID katalog BE, bukan ID review. ID review terpisah dan
+ * tetap mengikuti all-products-reviews.seed.json agar tidak berubah saat seed ulang.
+ * Harga dalam rupiah, durasi sewa 4 hari. imageUrl berupa URL biasa, bukan Markdown.
+ * Overall dihitung BE dari fitFeedback; label scenario tidak disimpan ke database.
+ *
+ * Jika review seed lama masih ada, script berhenti karena konflik. Tim BE perlu
+ * menyelaraskan data demo atau memakai database demo terpisah. Script ini tidak
+ * menghapus review lama dan tidak menambahkan dataset baru di atas data konflik.
  *
  * Mode default = DRY RUN (read-only):
  *   - menghubungkan ke database dan menjalankan query baca saja
@@ -48,9 +66,6 @@ type SeedProduct = {
   scenario: string;
   reviews: SeedReview[];
 };
-
-const productId = (n: number): string =>
-  `00000000-0000-4000-a000-${String(n).padStart(12, "0")}`;
 
 export const DEMO_PRODUCTS: SeedProduct[] = [
   {
@@ -271,7 +286,7 @@ export const DEMO_PRODUCTS: SeedProduct[] = [
   },
   {
     id: "00000000-0000-4000-a000-000000000006",
-    scenario: "White Embroidered Maxi Dress / None",
+    scenario: "White Embroidered Maxi Dress / null (belum ada jawaban fitting)",
     reviews: [
       {
         id: "20000000-0000-4000-a000-000000000601",
@@ -310,7 +325,7 @@ type ProductDetails = {
 // (@thethreadsatelier) di Unsplash, Unsplash License; sumber di
 // docs/database.md.
 export const DEMO_DETAILS: Record<string, ProductDetails> = {
-  [productId(1)]: {
+  "00000000-0000-4000-a000-000000000001": {
     name: "Lilac Embroidered Maxi Dress",
     description:
       "Demo product. Long-sleeved lilac maxi dress with an embroidered neckline.",
@@ -319,7 +334,7 @@ export const DEMO_DETAILS: Record<string, ProductDetails> = {
     imageUrl:
       "https://images.unsplash.com/photo-1755483503918-6b0fa0573a0e?fm=jpg&q=80&w=1200&auto=format&fit=crop",
   },
-  [productId(2)]: {
+  "00000000-0000-4000-a000-000000000002": {
     name: "Blush Pink Ruffle Kaftan",
     description:
       "Demo product. Pink kaftan with an embellished yoke and ruffled edges.",
@@ -328,7 +343,7 @@ export const DEMO_DETAILS: Record<string, ProductDetails> = {
     imageUrl:
       "https://images.unsplash.com/photo-1755483503819-697f5c6611ca?fm=jpg&q=80&w=1200&auto=format&fit=crop",
   },
-  [productId(3)]: {
+  "00000000-0000-4000-a000-000000000003": {
     name: "Maroon Embroidered Maxi Dress",
     description:
       "Demo product. Long-sleeved maroon maxi dress with floral embroidery on the front.",
@@ -337,7 +352,7 @@ export const DEMO_DETAILS: Record<string, ProductDetails> = {
     imageUrl:
       "https://images.unsplash.com/photo-1755483503991-41ea3f121968?fm=jpg&q=80&w=1200&auto=format&fit=crop",
   },
-  [productId(4)]: {
+  "00000000-0000-4000-a000-000000000004": {
     name: "Sky Blue Embellished Maxi Dress",
     description:
       "Demo product. Long-sleeved light blue maxi dress with scattered embellishments.",
@@ -346,7 +361,7 @@ export const DEMO_DETAILS: Record<string, ProductDetails> = {
     imageUrl:
       "https://images.unsplash.com/photo-1755483503889-e4a79e94a806?fm=jpg&q=80&w=1200&auto=format&fit=crop",
   },
-  [productId(5)]: {
+  "00000000-0000-4000-a000-000000000005": {
     name: "Navy Cape Maxi Dress",
     description:
       "Demo product. Navy maxi dress with a sheer cape overlay and an embellished collar.",
@@ -355,7 +370,7 @@ export const DEMO_DETAILS: Record<string, ProductDetails> = {
     imageUrl:
       "https://images.unsplash.com/photo-1755483503862-7320d7fa288b?fm=jpg&q=80&w=1200&auto=format&fit=crop",
   },
-  [productId(6)]: {
+  "00000000-0000-4000-a000-000000000006": {
     name: "White Embroidered Maxi Dress",
     description:
       "Demo product. Long-sleeved white maxi dress with diagonal embroidered details.",

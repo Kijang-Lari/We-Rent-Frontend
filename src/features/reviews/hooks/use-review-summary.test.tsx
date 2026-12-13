@@ -273,7 +273,7 @@ describe("overall fitting acceptance criteria", () => {
         RUNS_LARGE: "Runs large",
         MIXED: "Mixed fit",
       };
-      await screen.findByText(labels[overallFit]);
+      await screen.findByText(labels[overallFit], { selector: "strong" });
       expect(screen.getAllByRole("meter")).toHaveLength(3);
       getSummary.mockResolvedValue(summary(5));
       act(() => MockEventSource.instances[0].update());
