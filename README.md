@@ -4,6 +4,13 @@ Frontend web mobile untuk melihat detail produk sewa, jumlah review, dan ringkas
 
 > Cakupan repository saat ini adalah detail produk dan pengalaman review/fitting. Checkout, pengiriman review, serta daftar review dari backend belum tersedia. Dokumentasi ini tidak menyatakan seluruh PRD WeRent telah selesai.
 
+## Live demo
+
+- Produk: https://we-rent-frontend-pi.vercel.app/products/product-123
+- Review: https://we-rent-frontend-pi.vercel.app/products/product-123/reviews
+
+Versi live di Vercel memakai data contoh (`NEXT_PUBLIC_USE_MOCK_API=true`) karena backend belum terhubung. Setelah backend siap, ubah variabel tersebut menjadi `false`, isi `API_BASE_URL`, lalu redeploy.
+
 ## Dokumentasi
 
 | Dokumen                                                                  | Isi                                                                                                            |
@@ -59,4 +66,4 @@ npm start
 - Bantuan ukuran: formulir Formspree dengan status pengiriman dan retry. Keberhasilan penerimaan email harus diverifikasi dengan akun tim.
 - Checkout: tombol `ADD` dinonaktifkan.
 
-Aset gambar dan font Montserrat tersimpan di `public/images/werent` dan `public/fonts`. Tautan repository: [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend). Tautan deployment FE/BE dan bukti persetujuan tim belum terverifikasi; lengkapi [checklist submission](docs/project-deliverables.md).
+Aset gambar dan font Montserrat tersimpan di `public/images/werent` dan `public/fonts`. Tautan repository: [We-Rent-Frontend](https://github.com/Kijang-Lari/We-Rent-Frontend). Tautan demo FE tercantum di atas. Ketersediaan deployment, integrasi BE, dan bukti persetujuan tim belum diverifikasi dalam penggabungan dokumentasi ini; lengkapi [checklist submission](docs/project-deliverables.md).
