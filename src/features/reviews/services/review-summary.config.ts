@@ -1,6 +1,7 @@
 export const reviewSummaryKey = (productId: string) =>
   ["review-summary", productId] as const;
 
+// Fungsi berikut menentukan apakah aplikasi menggunakan data mock atau API BE//
 export function usesMockReviews() {
   return process.env.NEXT_PUBLIC_USE_MOCK_API !== "false";
 }

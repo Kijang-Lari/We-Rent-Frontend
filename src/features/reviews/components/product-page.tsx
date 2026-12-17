@@ -55,6 +55,20 @@ export function ProductPageView({ productId }: { productId: string }) {
           <section className="product-intro">
             <h1>{product.name}</h1>
             <ProductReviewLink productId={productId} />
+            <button
+              className="add-review-cta"
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(new Event("werent:add-review"));
+                window.setTimeout(() => {
+                  document
+                    .getElementById("review-form")
+                    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                }, 0);
+              }}
+            >
+              Add fit feedback
+            </button>
             {mock && (
               <div className="size-row">
                 <span>M</span>
