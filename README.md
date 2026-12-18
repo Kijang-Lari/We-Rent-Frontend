@@ -6,8 +6,8 @@ Frontend web mobile untuk melihat detail produk sewa, jumlah review, dan ringkas
 
 ## Live demo
 
-- Produk: https://we-rent-frontend-pi.vercel.app/products/product-123
-- Review: https://we-rent-frontend-pi.vercel.app/products/product-123/reviews
+- Produk: https://we-rent-frontend-pi.vercel.app/products/00000000-0000-4000-a000-000000000003
+
 
 Versi live di Vercel memakai data contoh (`NEXT_PUBLIC_USE_MOCK_API=true`) karena backend belum terhubung. Setelah backend siap, ubah variabel tersebut menjadi `false`, isi `API_BASE_URL`, lalu redeploy.
 
