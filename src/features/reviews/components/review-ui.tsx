@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useReviewSummary } from "../hooks/use-review-summary";
 import { usesMockReviews } from "../services/review-summary.config";
 import { FitSupport } from "./fit-support";
+import { ReviewForm } from "./review-form";
 import type { Review } from "../data/reviews";
 
 export function PageHeader({ title, href }: { title?: string; href?: string }) {
@@ -74,6 +75,7 @@ export function FitSummary({
         aria-live="polite"
         aria-atomic="true"
       >
+        <ReviewForm productId={productId} />
         {preview && (
           <div className="summary-heading">
             <h2>REVIEWS (0)</h2>
@@ -97,6 +99,7 @@ export function FitSummary({
         className={preview ? "fit-summary preview-summary" : "fit-summary"}
         aria-label="Product review summary"
       >
+        <ReviewForm productId={productId} />
         {preview && (
           <div className="summary-heading">
             <h2 aria-live="polite">REVIEWS ({data.reviewCount})</h2>
@@ -131,6 +134,7 @@ export function FitSummary({
       className={preview ? "fit-summary preview-summary" : "fit-summary"}
       aria-label="Customer fit summary"
     >
+      <ReviewForm productId={productId} />
       {preview ? (
         <div className="summary-heading">
           <h2 aria-live="polite" aria-atomic="true">

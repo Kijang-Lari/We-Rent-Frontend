@@ -1,4 +1,4 @@
-# WeRent Frontend
+﻿# WeRent Frontend
 
 Frontend web mobile untuk melihat detail produk sewa, jumlah review, dan ringkasan kecocokan ukuran (overall fitting). Dibangun dengan Next.js App Router, React, TypeScript, Tailwind CSS, dan TanStack Query.
 

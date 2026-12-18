@@ -1,6 +1,23 @@
 import type { ReviewSummaryResponse } from "../types/review-summary.types";
 import { getSummaryUrl, usesMockReviews } from "./review-summary.config";
 import { isReviewSummary, normalizeReviewSummary } from "./fit-summary";
+
+export type FitFeedback = "RUNS_SMALL" | "TRUE_TO_SIZE" | "RUNS_LARGE";
+
+export async function submitReview(
+  productId: string,
+  fitFeedback: FitFeedback,
+): Promise<void> {
+  const response = await fetch(
+    `/api/backend/products/${encodeURIComponent(productId)}/reviews`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ fitFeedback }),
+    },
+  );
+  if (!response.ok) throw new Error(`Unable to submit review (${response.status})`);
+}
 const mockSummary: ReviewSummaryResponse = {
   productId: "product-123",
   reviewCount: 24,

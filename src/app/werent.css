@@ -96,6 +96,36 @@ select:focus-visible {
 .fit-summary {
   padding: 20px 24px 14px;
 }
+.review-form {
+  margin: 24px 0 8px;
+  padding: 22px;
+  border: 1px solid #e5e1d7;
+  border-radius: 12px;
+  background: #fffdf8;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 6%);
+}
+.review-form-heading { margin-bottom: 16px; }
+.review-form-kicker {
+  color: var(--werent-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.review-form h3 { margin: 5px 0 6px; font-size: 16px; }
+.review-form-heading p { margin: 0; color: #6f6b65; font-size: 11px; line-height: 16px; }
+.review-form-options { display: grid; gap: 9px; margin-bottom: 18px; }
+.review-form-option { display: flex; align-items: center; gap: 9px; font-size: 12px; line-height: 18px; cursor: pointer; }
+.review-form-option input { accent-color: var(--werent-green); margin: 0; }
+.review-submit, .add-review-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 6px; padding: 10px 16px;
+  background: var(--werent-green); color: #fff; font-size: 11px; font-weight: 700;
+  text-decoration: none;
+}
+.review-submit:disabled { opacity: .6; cursor: wait; }
+.review-form-actions { display: flex; gap: 9px; align-items: center; }
+.review-cancel { border: 0; background: transparent; color: #6f6b65; font-size: 11px; text-decoration: underline; }
+.add-review-cta { margin-top: 12px; background: var(--werent-gold); cursor: pointer; }
 .overall-rating {
   display: flex;
   align-items: center;
@@ -382,7 +412,8 @@ select:focus-visible {
   gap: 12px;
 }
 .product-review-link span {
-  font-size: 9px;
+  font-size: 12px;
+  line-height: 18px;
   font-weight: 400;
 }
 .size-row {
@@ -401,8 +432,9 @@ select:focus-visible {
 }
 .design-line {
   display: block;
-  max-width: 100%;
-  margin-inline: auto;
+  width: 100%;
+  height: auto;
+  margin-inline: 0;
 }
 .section-heading {
   display: flex;
@@ -431,6 +463,13 @@ select:focus-visible {
 }
 .product-details h2 {
   margin: 10px 0;
+}
+.product-details > p {
+  margin: 0 0 18px;
+  color: #4f4f4f;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
 }
 .product-details dl > div {
   display: flex;
@@ -526,7 +565,8 @@ select:focus-visible {
 }
 .preview-line {
   display: block;
-  max-width: 100%;
+  width: 100%;
+  height: auto;
   margin: 14px auto 10px;
 }
 .review-preview .review-card {
